@@ -1,0 +1,1 @@
+<x-layout title="Picking"><p class="mb-6 text-slate-500">Open an order to select batches, reserve quantities, and confirm picking.</p>@include('orders.table')</x-layout>

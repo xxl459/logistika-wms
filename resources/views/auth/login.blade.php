@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Log in · {{ config('app.name') }}</title>@vite(['resources/css/app.css', 'resources/js/app.js'])</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+<main class="grid min-h-screen lg:grid-cols-2">
+    <section class="hidden flex-col justify-between bg-blue-700 p-14 text-white lg:flex"><div class="flex items-center gap-3 text-2xl font-bold"><x-icon name="box" /> logistika.</div><div><p class="text-xs font-semibold tracking-[.25em] text-blue-200">WAREHOUSE MANAGEMENT</p><h1 class="mt-6 max-w-lg text-5xl font-semibold leading-tight tracking-tight">Everything starts with<br>a solid foundation.</h1><p class="mt-6 max-w-md text-lg leading-8 text-blue-100">One secure workspace for your warehouse team. Ready for the next phase of your operations.</p><div class="mt-10 inline-flex items-center gap-2 rounded-full border border-blue-400/50 px-4 py-2 text-sm"><x-icon name="shield" /> Secure, role-based access</div></div><p class="text-sm text-blue-200">Phase 1 · Team & access</p></section>
+    <section class="flex items-center justify-center p-6 sm:p-12"><div class="w-full max-w-md"><div class="mb-9 flex items-center gap-3 text-xl font-bold text-blue-600 lg:hidden"><x-icon name="box" /> logistika.</div><p class="text-xs font-bold tracking-widest text-blue-600">YOUR WORKSPACE AWAITS</p><h2 class="mt-3 text-3xl font-bold tracking-tight">Welcome back</h2><p class="mt-3 mb-8 text-slate-500">Log in to your warehouse management account.</p><x-flash />
+    <form method="POST" action="{{ route('login.store') }}" class="space-y-5">@csrf
+    <div><label for="email">Email address</label><input id="email" name="email" type="email" value="{{ old('email') }}" autocomplete="username" required autofocus maxlength="255" placeholder="you@company.com"></div>
+    <div><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="255" placeholder="Enter your password"></div>
+    <button type="submit" class="btn-primary w-full justify-center py-3">Log in <x-icon name="arrow" /></button></form>
+    <p class="mt-7 text-center text-sm leading-6 text-slate-500">Need access or a password reset?<br>Contact your administrator.</p><p class="mt-12 flex items-center justify-center gap-2 text-xs text-slate-400"><x-icon name="lock" class="size-4" /> Access is limited to authorized team members.</p></div></section>
+</main></body></html>

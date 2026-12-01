@@ -1,0 +1,7 @@
+# Raspberry Pi sensor client
+
+Copy `.env.example` to `.env`. Set the API URL and the same private `SENSOR_API_TOKEN` configured in Laravel. Use HTTPS outside local development. Run `python3 sensor_client.py --once` for one reading, or `python3 sensor_client.py` for periodic measurements. Failed requests are logged without tokens; periodic mode retries at the configured interval. Stop with Ctrl+C. No Python packages are required for simulation.
+
+Simulation is the default and explicitly sends `source=simulated`. Physical mode requires `SENSOR_MODE=physical` and `SENSOR_ADAPTER=your_module:read_sensor`. The callable must return `(temperature_celsius, relative_humidity_percent)`. Make the module importable, install its dependencies, and configure its pin/bus settings in that module. No sensor model or wiring is assumed. Physical sensor integration has not been tested.
+
+Set a distinct device ID for each client. Timestamps are UTC. The API accepts temperatures from -100 to 150 °C and humidity from 0 to 100 %. A shared bearer token authorizes measurement submission only; it does not grant web access. Rotate it in Laravel and all clients if exposed. For a persistent client, use a Linux systemd service with a dedicated unprivileged account, working directory set to this folder, an environment file readable only by that account, and `ExecStart=/usr/bin/python3 /path/to/raspberry-pi/sensor_client.py`.
